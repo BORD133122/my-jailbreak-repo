@@ -8633,7 +8633,7 @@ SHA256: 7a4c0cadacc4676a7205f87b141f833a945a1422b02d56ebb331659e0cf4b8b8
 Package: com.bord133122.allahstor
 Name: AllahStor
 Icon: https://BORD133122.github.io/my-jailbreak-repo/icons/allahstor.png
-Version: 1.0.0-5
+Version: 1.0.0-7
 Architecture: iphoneos-arm
 Description: Minimal TrollStore-style IPA installer for jailbroken iOS 12+.
  Installs unsigned IPAs straight to /Applications with a small root helper,
@@ -8644,15 +8644,15 @@ Section: Utilities
 Depends: firmware (>= 12.0), uikittools
 Depiction: https://BORD133122.github.io/my-jailbreak-repo/depiction/allahstor.html
 Tag: purpose::uikit, compatible::ios12
-Filename: debs/com.bord133122.allahstor_1.0.0-5_iphoneos-arm.deb
-Size: 1561270
-MD5sum: 30ac6485ea0da534ea5f224d14ec2fea
-SHA256: 9f15e9e563694afca6038e0ef9ae5be6f23fbd2f996db339a77dc45f4e56bdda
+Filename: debs/com.bord133122.allahstor_1.0.0-7_iphoneos-arm.deb
+Size: 1561290
+MD5sum: 81cc2e2b66432a1a6acddb7b0e69e5a7
+SHA256: 74fc84ba4e62421bd811e0f23d041e2628b4530c9d5c5155580b8338abe562a3
 
 Package: com.bord133122.allahstor
 Name: AllahStor
 Icon: https://BORD133122.github.io/my-jailbreak-repo/icons/allahstor.png
-Version: 1.0.0-6
+Version: 1.0.0-8
 Architecture: iphoneos-arm64
 Description: Minimal TrollStore-style IPA installer for jailbroken iOS 12+.
  Installs unsigned IPAs straight to /Applications with a small root helper,
@@ -8663,7 +8663,7 @@ Section: Utilities (Rootless)
 Depends: firmware (>= 12.0), uikittools
 Depiction: https://BORD133122.github.io/my-jailbreak-repo/depiction/allahstor.html
 Tag: purpose::uikit, compatible::ios12
-Filename: debs/com.bord133122.allahstor_1.0.0-6_iphoneos-arm64.deb
-Size: 1561398
-MD5sum: 853dd9711d338698278dbde5dd02bca4
-SHA256: 5329e4d72a99ffff36bb74453c7b31495f7a6939fcf48f40f52b91a88656169a
+Filename: debs/com.bord133122.allahstor_1.0.0-8_iphoneos-arm64.deb
+Size: 1561408
+MD5sum: eae418bb4c796d5d3bf3056c313eb308
+SHA256: b6fab57a269c23810e43a74f635272d8ef06f7fcaafeb83c4f7fba355a66df43
