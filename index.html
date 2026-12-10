@@ -1,49 +1,824 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mr Penis Repo 🍆</title>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04040a">
+<title>Mr Penis Repo 🍆</title>
+<noscript><style>.card{opacity:1}</style></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;margin:0;background:#0a0a0f;color:#eee}
-.header{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#1a0a2e,#0a1628);border-bottom:2px solid #2a1a4a}
-.header h1{font-size:2.2em;margin:10px 0}
-.header p{opacity:.7}
-.btn{display:inline-block;background:#7c3aed;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;margin:8px}
-.btn2{background:#1c1c1e;border:1px solid #333}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:20px;max-width:1000px;margin:auto}
-.card{background:#1c1c1e;border-radius:16px;padding:18px;border:1px solid #2a2a3a}
-.card h3{margin:0 0 6px;color:#a78bfa}
-.card p{opacity:.8;font-size:.95em;margin:4px 0}
-.badge{font-size:.75em;background:#2a1a4a;color:#c4b5fd;padding:3px 8px;border-radius:6px}
-code{background:#2a2a3a;padding:4px 8px;border-radius:6px;font-size:.9em}
-</style></head>
+:root{
+  --bg:#04040a;
+  --ink:#eef0ff;
+  --muted:rgba(222,224,255,.60);
+  --violet:#a78bfa;
+  --violet-2:#7c3aed;
+  --claude:#D97757;
+  --ring:rgba(255,255,255,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{min-height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:rgba(139,92,246,.45);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#06060c}
+::-webkit-scrollbar-thumb{background:linear-gradient(#3b2a63,#221838);border-radius:99px;border:2px solid #06060c}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(#5b3e95,#33244f)}
+
+/* ================= COSMIC BACKGROUND ================= */
+#stars{position:fixed;inset:0;z-index:0;width:100%;height:100%;background:#04040a;display:block}
+.nebula{
+  position:fixed;inset:-15%;z-index:1;pointer-events:none;opacity:.75;
+  background:
+    radial-gradient(closest-side at 18% 22%, rgba(109,40,217,.26), transparent 72%),
+    radial-gradient(closest-side at 82% 12%, rgba(37,99,235,.16), transparent 70%),
+    radial-gradient(closest-side at 64% 88%, rgba(217,119,87,.10), transparent 72%),
+    radial-gradient(closest-side at 40% 60%, rgba(14,165,233,.07), transparent 75%);
+  filter:blur(60px);
+  animation:nebula 46s ease-in-out infinite alternate;
+  mix-blend-mode:screen;
+}
+@keyframes nebula{
+  0%{transform:translate3d(-2%,-2%,0) scale(1)}
+  50%{transform:translate3d(2%,1%,0) scale(1.06)}
+  100%{transform:translate3d(-1%,3%,0) scale(1.02)}
+}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%, transparent 35%, rgba(0,0,0,.55) 100%);}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");
+  animation:grain 1.2s steps(4) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}
+}
+.claudes{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.claudes svg{position:absolute;top:0;left:0;will-change:transform}
+.cursor-glow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;z-index:2;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(139,92,246,.14), transparent 70%);
+  filter:blur(6px);opacity:0;transition:opacity .5s;mix-blend-mode:screen;}
+@media (hover:hover){.cursor-glow{opacity:1}}
+
+/* ================= LAYOUT ================= */
+.wrap{position:relative;z-index:3;max-width:1060px;margin:0 auto;padding:64px 20px 40px}
+.hero{
+  position:relative;text-align:center;padding:52px 30px 46px;border-radius:32px;overflow:hidden;
+  background:
+    radial-gradient(90% 60% at 50% -10%, rgba(139,92,246,.16), transparent 70%),
+    linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.015) 50%, rgba(255,255,255,.045));
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid var(--ring);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -60px 110px -70px rgba(124,58,237,.55),
+    0 40px 100px -40px rgba(0,0,0,.95),
+    0 0 90px -40px rgba(124,58,237,.5);
+  animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg, rgba(255,255,255,.55), rgba(255,255,255,0) 28%, rgba(255,255,255,0) 68%, rgba(167,139,250,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+
+.avatar{position:relative;display:inline-block;margin-bottom:18px;animation:floaty 6s ease-in-out infinite}
+.avatar::before{content:"";position:absolute;inset:-22px;border-radius:44px;z-index:-1;filter:blur(20px);opacity:.8;
+  background:conic-gradient(from 0deg,#7c3aed,#d97757,#22d3ee,#7c3aed);
+  animation:spin 10s linear infinite;}
+.avatar img{display:block;width:106px;height:106px;border-radius:27px;
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 50px -14px rgba(124,58,237,.8), inset 0 1px 0 rgba(255,255,255,.45);}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+h1{margin:4px 0 10px;font-size:clamp(2.05rem,5.8vw,3.4rem);line-height:1.04;letter-spacing:-.025em;
+  background:linear-gradient(100deg,#ffffff 0%,#c4b5fd 30%,#f0abfc 55%,#a5b4fc 75%,#ffffff 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(139,92,246,.45));
+  animation:sheen 9s linear infinite;}
+h1 .em{display:inline-block;background:none;-webkit-background-clip:initial;background-clip:initial;
+  -webkit-text-fill-color:initial;color:#fff;filter:none;transform:translateY(-2px)}
+@keyframes sheen{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.sub{margin:0 0 22px;color:var(--muted);font-size:1.02rem;letter-spacing:.01em}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.04em;color:#cfc9ec;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.chip i{width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 10px #a78bfa;font-style:normal}
+.chip.g i{background:#4ade80;box-shadow:0 0 10px #4ade80}
+.chip.o i{background:#fb923c;box-shadow:0 0 10px #fb923c}
+
+/* ================= SOURCE PILL ================= */
+.source{display:inline-flex;align-items:center;gap:10px;max-width:100%;
+  padding:8px 8px 8px 18px;border-radius:999px;
+  background:linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 34px -22px rgba(0,0,0,.95);}
+.source .k{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(200,200,240,.45);padding-right:4px}
+.source code{background:none;padding:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.82rem;color:#d3ccff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy{flex-shrink:0;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.075);color:#fff;
+  border-radius:999px;padding:8px 15px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;}
+.copy:hover{background:rgba(255,255,255,.16);box-shadow:0 0 22px -4px rgba(167,139,250,.7)}
+.copy:active{transform:scale(.94)}
+
+/* ================= LIQUID GLASS BUTTONS ================= */
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btn{
+  --mx:50%;--my:-30%;
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  padding:14px 26px;border-radius:18px;text-decoration:none;font-weight:650;font-size:.95rem;color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+  background:
+    radial-gradient(150px circle at var(--mx) var(--my), rgba(255,255,255,.38), transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.035) 48%, rgba(255,255,255,.10));
+  -webkit-backdrop-filter:blur(20px) saturate(200%);backdrop-filter:blur(20px) saturate(200%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.6),
+    inset 0 -12px 26px -10px rgba(255,255,255,.10),
+    inset 0 12px 26px -16px rgba(0,0,0,.7),
+    0 16px 38px -16px rgba(0,0,0,.9);
+  overflow:hidden;transform:translateZ(0);
+  transition:transform .3s cubic-bezier(.2,.9,.25,1.12), box-shadow .3s, border-color .3s, filter .3s;
+}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.35), transparent 42%);
+  opacity:.30;transition:opacity .3s;}
+.btn::after{content:"";position:absolute;inset:-70%;z-index:-1;pointer-events:none;border-radius:44%;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,.55) 55deg, transparent 125deg, rgba(255,255,255,.28) 215deg, transparent 305deg);
+  filter:blur(16px);opacity:0;transition:opacity .45s;animation:spin 8s linear infinite;}
+.btn:hover{transform:translateY(-2px) scale(1.02);border-color:rgba(255,255,255,.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -14px 30px -10px rgba(255,255,255,.14),
+    0 26px 54px -20px rgba(124,58,237,.9);
+}
+.btn:hover::before{opacity:.6}
+.btn:hover::after{opacity:.5}
+.btn:active{transform:translateY(1px) scale(.975);transition-duration:.07s}
+.btn:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.btn-primary{
+  background:
+    radial-gradient(150px circle at var(--mx) var(--my), rgba(255,255,255,.42), transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.04) 50%, rgba(255,255,255,.12)),
+    linear-gradient(135deg,#8b5cf6,#6d28d9 55%,#4f46e5);
+  border-color:rgba(196,181,253,.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.65),
+    inset 0 -14px 30px -10px rgba(0,0,0,.4),
+    0 20px 50px -16px rgba(124,58,237,.9);
+}
+.btn-ghost{
+  background:
+    radial-gradient(150px circle at var(--mx) var(--my), rgba(255,255,255,.30), transparent 62%),
+    linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.015) 50%, rgba(255,255,255,.055));
+  color:#eae6ff;
+}
+.btn-sm{padding:10px 17px;border-radius:14px;font-size:.84rem}
+.btn .ic{font-size:1.02em;line-height:1}
+
+/* ================= SECTIONS ================= */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:46px 4px 0;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sec-head h2{margin:0;font-size:1.06rem;letter-spacing:.01em;font-weight:700;color:#e7e3ff}
+.sec-head h2 span{color:rgba(200,200,240,.4);font-weight:500;font-size:.85em;margin-left:8px;font-family:"JetBrains Mono",monospace}
+.sec-head a{color:#b9a6ff;text-decoration:none;font-size:.82rem;font-family:"JetBrains Mono",monospace;transition:color .2s,text-shadow .2s}
+.sec-head a:hover{color:#fff;text-shadow:0 0 16px rgba(167,139,250,.9)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px;margin-top:20px;perspective:1100px}
+.card{
+  --h:265;--mx:50%;--my:0%;--rx:0deg;--ry:0deg;
+  position:relative;padding:20px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.012) 58%, rgba(255,255,255,.04));
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid rgba(255,255,255,.085);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 20px 46px -28px rgba(0,0,0,.95);
+  transform:translateY(0) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style:preserve-3d;
+  transition:transform .35s cubic-bezier(.2,.9,.25,1.08), border-color .3s, box-shadow .3s;
+  opacity:0;
+}
+.card.in{opacity:1;animation:cardIn .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1}}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,hsl(var(--h) 90% 75% / .8),transparent);
+  opacity:.30;transition:opacity .3s;}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(220px circle at var(--mx) var(--my), hsl(var(--h) 90% 70% / .16), transparent 65%);
+  opacity:0;transition:opacity .3s;}
+.card:hover{transform:translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry));border-color:hsl(var(--h) 80% 70% / .42);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.26),
+    0 34px 66px -30px hsl(var(--h) 90% 55% / .55),
+    0 0 60px -30px hsl(var(--h) 90% 60% / .6);
+}
+.card:hover::before{opacity:1}
+.card:hover::after{opacity:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ico{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;font-size:1.15rem;
+  background:linear-gradient(150deg, hsl(var(--h) 85% 62% / .22), hsl(var(--h) 85% 55% / .05));
+  border:1px solid hsl(var(--h) 85% 72% / .28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 20px -10px hsl(var(--h) 90% 60% / .7);
+  transition:transform .3s;}
+.card:hover .ico{transform:translateZ(18px) scale(1.07)}
+.card h3{margin:0 0 6px;font-size:1rem;font-weight:650;color:#f0edff;letter-spacing:.005em}
+.card p{margin:0;opacity:.72;font-size:.885rem;line-height:1.5;color:#dcdcf2}
+.badge{font-family:"JetBrains Mono",monospace;font-size:.64rem;font-weight:600;letter-spacing:.07em;
+  padding:4px 9px;border-radius:7px;color:#d9d2ff;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);white-space:nowrap}
+.badge.new{
+  background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(217,119,87,.28));
+  border-color:rgba(196,181,253,.35);color:#f0e9ff;
+  box-shadow:0 0 18px -6px rgba(167,139,250,.9);}
+
+/* featured */
+.feature{
+  grid-column:1/-1;display:flex;gap:22px;align-items:center;--h:270;
+  background:
+    radial-gradient(110% 150% at 0% 0%, rgba(139,92,246,.18), transparent 58%),
+    radial-gradient(90% 130% at 100% 100%, rgba(217,119,87,.10), transparent 60%),
+    linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.015) 58%, rgba(255,255,255,.045));
+  border-color:rgba(139,92,246,.28);
+}
+.feature .ico-lg{
+  width:80px;height:80px;flex-shrink:0;border-radius:22px;overflow:hidden;position:relative;
+  box-shadow:0 16px 40px -12px rgba(139,92,246,.7), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.feature .ico-lg img{width:100%;height:100%;display:block}
+.feature h3{font-size:1.35rem;margin:0 0 7px;color:#fff}
+.feature p{margin:0 0 16px;font-size:.92rem;max-width:58ch}
+.feature .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ================= FOOTER ================= */
+.more{text-align:center;padding:34px 12px 8px;color:var(--muted);font-size:.94rem}
+.more a{color:#beabff;text-decoration:none;border-bottom:1px solid rgba(190,171,255,.3);transition:color .2s,border-color .2s,text-shadow .2s}
+.more a:hover{color:#fff;border-color:#fff;text-shadow:0 0 18px rgba(167,139,250,.9)}
+.foot{text-align:center;padding:20px 12px 36px;color:rgba(222,224,255,.34);font-size:.76rem;
+  font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.foot b{color:rgba(222,224,255,.55);font-weight:600}
+
+/* ================= UI BITS ================= */
+.sfx{
+  position:fixed;top:18px;right:18px;z-index:20;display:inline-flex;align-items:center;gap:9px;
+  padding:10px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:.79rem;font-weight:600;color:#fff;
+  background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.025));
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 14px 32px -16px rgba(0,0,0,.95);
+  transition:transform .2s, box-shadow .2s, border-color .2s;
+}
+.sfx:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.34);box-shadow:0 18px 38px -16px rgba(124,58,237,.7), inset 0 1px 0 rgba(255,255,255,.55)}
+.sfx:active{transform:scale(.96)}
+.sfx .spk{flex-shrink:0}
+.sfx .w1,.sfx .w2{transition:opacity .25s}
+.sfx.off .w1,.sfx.off .w2{opacity:.12}
+.sfx.off{color:#b9b9cc}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,22px);z-index:30;opacity:0;pointer-events:none;
+  padding:12px 22px;border-radius:999px;font-size:.84rem;font-weight:600;color:#fff;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 20px 44px -18px rgba(0,0,0,.95);
+  transition:opacity .3s, transform .3s;}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  .nebula,.grain,.avatar,.avatar::before,h1{animation:none}
+  .card,.btn,.source,.copy{transition:none}
+  .card{opacity:1}
+}
+@media (max-width:640px){
+  .wrap{padding:26px 14px 30px}
+  .hero{padding:38px 18px 34px;border-radius:26px}
+  .source{width:100%;justify-content:space-between;padding-left:14px}
+  .source .k{display:none}
+  .source code{font-size:.72rem}
+  .actions .btn{flex:1 1 auto;padding:13px 18px}
+  .feature{flex-direction:column;text-align:center;align-items:center;padding:24px 18px}
+  .feature .row{justify-content:center}
+  .sfx{top:14px;right:14px;padding:0;width:42px;height:42px;justify-content:center;border-radius:50%}
+  .sfx span{display:none}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:6px;margin-top:34px}
+}
+</style>
+</head>
 <body>
-<div class="header">
-<img src="CydiaIcon.png" width="100" height="100" style="border-radius:22px;border:3px solid #7c3aed">
-<h1>🍆 Mr Penis Repo</h1>
-<p>548 твиков для palera1n rootless iOS 15.8.7 • Sileo • by Mr Penis</p>
-<p><code>https://BORD133122.github.io/my-jailbreak-repo/</code></p>
-<a class="btn" href="sileo://source/https://BORD133122.github.io/my-jailbreak-repo/">➕ Add to Sileo</a>
-<a class="btn btn2" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://BORD133122.github.io/my-jailbreak-repo/">Add to Cydia</a><br>
-<a class="btn btn2" href="tweaks.html">📑 Каталог твиков по категориям</a>
-</div>
-<div class="grid">
-<div class="card" style="grid-column:1/-1;background:linear-gradient(135deg,#1d1233,#141419);border-color:#3b2a63;display:flex;gap:16px;align-items:center">
-<img src="icons/allahstor.png" width="72" height="72" style="border-radius:18px;flex-shrink:0;box-shadow:0 10px 28px rgba(139,92,246,.35)">
-<div style="flex:1;min-width:0">
-<h3 style="margin:0 0 4px;font-size:1.25em">AllahStor <span class="badge">NEW</span></h3>
-<p style="margin:0 0 10px">Установщик IPA без компьютера — iOS 12+ и palera1n rootless. Как TrollStore, но через джейлбрейк-хелпер.</p>
-<a class="btn" style="padding:8px 14px;margin:0 6px 0 0;font-size:.85em" href="sileo://source/https://BORD133122.github.io/my-jailbreak-repo/">Установить</a>
-<a class="btn btn2" style="padding:8px 14px;margin:0;font-size:.85em" href="depiction/allahstor.html">Подробнее</a>
-</div>
-</div>
-<div class="card"><h3>💫 Pulse <span class="badge">1.0.0</span></h3><p>Neon glow on lockscreen clock + greeting</p></div>
-<div class="card"><h3>👆 SnapTap <span class="badge">1.0.0</span></h3><p>Double-tap statusbar to lock, tap time for date</p></div>
-<div class="card"><h3>🍆 MrCarrier <span class="badge">NEW</span></h3><p>Carrier text → Mr Penis 🍆</p></div>
-<div class="card"><h3>🚫 NoDock <span class="badge">NEW</span></h3><p>Hides dock background for clean look</p></div>
-<div class="card"><h3>⚡ FastAnim <span class="badge">NEW</span></h3><p>2x faster system animations</p></div>
-<div class="card"><h3>🔋 BatteryBar <span class="badge">NEW</span></h3><p>Colorful battery bar under notch</p></div>
-<div class="card"><h3>🫥 NoHomeBar <span class="badge">NEW</span></h3><p>Hides home indicator pill</p></div>
-<div class="card"><h3>📱 Notchless <span class="badge">NEW</span></h3><p>Hides notch (OLED black)</p></div>
-<div class="card"><h3>📳 ShakeClear <span class="badge">NEW</span></h3><p>Shake to clear notifications + flash</p></div>
-<div class="card"><h3>🔊 VolumeStep <span class="badge">NEW</span></h3><p>Finer volume steps (32 levels)</p></div>
-</div>
-<p style="text-align:center;opacity:.7;padding:10px">...и ещё 257 твиков — <a href="tweaks.html" style="color:#a78bfa">смотреть весь каталог с поиском и вкладками</a></p>
-<p style="text-align:center;opacity:.5;padding:20px">548 packages • Rootless • iOS 15+</p>
-</body></html>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+<div class="claudes" id="claudes" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<button class="sfx" id="sfxToggle" type="button" aria-pressed="true" title="Звуки включены">
+  <svg class="spk" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 5 6.5 9H3v6h3.5L11 19V5z"/>
+    <path class="w1" d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4"/>
+    <path class="w2" d="M18.2 5.8a8.9 8.9 0 0 1 0 12.4"/>
+  </svg>
+  <span id="sfxLabel">Звук вкл</span>
+</button>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="avatar"><img src="CydiaIcon.png" width="106" height="106" alt="Mr Penis Repo"></div>
+    <h1><span class="em">🍆</span> Mr Penis Repo</h1>
+    <p class="sub">548 твиков для palera1n rootless iOS 15.8.7 • Sileo • by Mr Penis</p>
+
+    <div class="chips">
+      <span class="chip g"><i></i>548 packages</span>
+      <span class="chip"><i></i>Rootless</span>
+      <span class="chip"><i></i>iOS 15.8.7</span>
+      <span class="chip o"><i></i>palera1n</span>
+    </div>
+
+    <div class="source">
+      <span class="k">source</span>
+      <code id="srcText">https://BORD133122.github.io/my-jailbreak-repo/</code>
+      <button class="copy" id="copyBtn" type="button">Копировать</button>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="sileo://source/https://BORD133122.github.io/my-jailbreak-repo/"><span class="ic">➕</span> Add to Sileo</a>
+      <a class="btn btn-ghost" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://BORD133122.github.io/my-jailbreak-repo/">Add to Cydia</a>
+      <a class="btn btn-ghost" href="tweaks.html"><span class="ic">📑</span> Каталог твиков</a>
+    </div>
+  </header>
+
+  <div class="sec-head">
+    <h2>Свежие твики <span>// 10 из 548</span></h2>
+    <a href="tweaks.html">все твики →</a>
+  </div>
+
+  <section class="grid">
+    <article class="card feature in">
+      <div class="ico-lg"><img src="icons/allahstor.png" width="80" height="80" alt="AllahStor"></div>
+      <div style="flex:1;min-width:0">
+        <h3 style="margin:0 0 8px">AllahStor <span class="badge new">NEW</span></h3>
+        <p>Установщик IPA без компьютера — iOS 9+ (armv7 и arm64), rootful и palera1n rootless. Как TrollStore, но через джейлбрейк-хелпер.</p>
+        <div class="row">
+          <a class="btn btn-primary btn-sm" href="sileo://source/https://BORD133122.github.io/my-jailbreak-repo/">Установить</a>
+          <a class="btn btn-ghost btn-sm" href="depiction/allahstor.html">Подробнее</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" style="--h:270"><div class="card-top"><span class="ico">💫</span><span class="badge">1.0.0</span></div><h3>Pulse</h3><p>Neon glow on lockscreen clock + greeting</p></article>
+    <article class="card" style="--h:200"><div class="card-top"><span class="ico">👆</span><span class="badge">1.0.0</span></div><h3>SnapTap</h3><p>Double-tap statusbar to lock, tap time for date</p></article>
+    <article class="card" style="--h:18"><div class="card-top"><span class="ico">🍆</span><span class="badge new">NEW</span></div><h3>MrCarrier</h3><p>Carrier text → Mr Penis 🍆</p></article>
+    <article class="card" style="--h:250"><div class="card-top"><span class="ico">🚫</span><span class="badge new">NEW</span></div><h3>NoDock</h3><p>Hides dock background for clean look</p></article>
+    <article class="card" style="--h:45"><div class="card-top"><span class="ico">⚡</span><span class="badge new">NEW</span></div><h3>FastAnim</h3><p>2x faster system animations</p></article>
+    <article class="card" style="--h:130"><div class="card-top"><span class="ico">🔋</span><span class="badge new">NEW</span></div><h3>BatteryBar</h3><p>Colorful battery bar under notch</p></article>
+    <article class="card" style="--h:285"><div class="card-top"><span class="ico">🫥</span><span class="badge new">NEW</span></div><h3>NoHomeBar</h3><p>Hides home indicator pill</p></article>
+    <article class="card" style="--h:220"><div class="card-top"><span class="ico">📱</span><span class="badge new">NEW</span></div><h3>Notchless</h3><p>Hides notch (OLED black)</p></article>
+    <article class="card" style="--h:330"><div class="card-top"><span class="ico">📳</span><span class="badge new">NEW</span></div><h3>ShakeClear</h3><p>Shake to clear notifications + flash</p></article>
+    <article class="card" style="--h:190"><div class="card-top"><span class="ico">🔊</span><span class="badge new">NEW</span></div><h3>VolumeStep</h3><p>Finer volume steps (32 levels)</p></article>
+  </section>
+
+  <p class="more">...и ещё 257 твиков — <a href="tweaks.html">смотреть весь каталог с поиском и вкладками</a></p>
+  <p class="foot"><b>548 packages</b> • rootless • iOS 15+</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="claude-logo" viewBox="0 0 24 24">
+    <path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/>
+  </symbol>
+</svg>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= SOUND ================= */
+  var Sfx = (function(){
+    var ctx = null;
+    var on = localStorage.getItem("sfxOn") !== "0";
+    function ensure(){
+      if(!ctx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        try { ctx = new AC(); } catch(e){ return null; }
+      }
+      if(ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    function tone(o){
+      if(!on) return;
+      var c = ensure(); if(!c) return;
+      var f = o.f || 440, f2 = o.f2 || f, d = o.d || 0.15,
+          type = o.type || "sine", v = (o.v == null ? 0.1 : o.v), delay = o.delay || 0;
+      var t = c.currentTime + delay;
+      var osc = c.createOscillator(), g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f, t);
+      if(f2 !== f) osc.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + d);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(v, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(t); osc.stop(t + d + 0.03);
+    }
+    return {
+      unlock: function(){ ensure(); },
+      isOn: function(){ return on; },
+      setOn: function(v){
+        on = v;
+        localStorage.setItem("sfxOn", v ? "1" : "0");
+        if(v){
+          tone({f:523.25, d:.09, type:"sine", v:.06});
+          tone({f:783.99, d:.12, type:"sine", v:.06, delay:.07});
+          tone({f:1046.5, d:.18, type:"sine", v:.05, delay:.15});
+        }
+      },
+      click: function(){
+        tone({f:640, f2:190, d:.2, type:"sine", v:.13});
+        tone({f:1280, f2:900, d:.07, type:"triangle", v:.035});
+      },
+      hover: function(){
+        tone({f:1500, f2:2100, d:.045, type:"sine", v:.022});
+      },
+      copy: function(){
+        tone({f:880, d:.08, type:"sine", v:.05});
+        tone({f:1174.7, d:.09, type:"sine", v:.05, delay:.06});
+        tone({f:1568, d:.16, type:"sine", v:.045, delay:.13});
+      }
+    };
+  })();
+
+  var sfxBtn = document.getElementById("sfxToggle");
+  var sfxLabel = document.getElementById("sfxLabel");
+  function syncSfx(){
+    var on = Sfx.isOn();
+    sfxBtn.classList.toggle("off", !on);
+    sfxBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    sfxBtn.title = on ? "Звуки включены" : "Звуки выключены";
+    sfxLabel.textContent = on ? "Звук вкл" : "Звук выкл";
+  }
+  syncSfx();
+  sfxBtn.addEventListener("click", function(){
+    Sfx.unlock();
+    Sfx.setOn(!Sfx.isOn());
+    syncSfx();
+  });
+
+  /* ================= STARFIELD (3 parallax layers) ================= */
+  var cv = document.getElementById("stars");
+  var cx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = 1;
+  var layers = [];
+  var shooters = [];
+  var raf = null, last = 0;
+
+  var LAYERS = [
+    { n: 0.000075, speed: 5,   rMin: .25, rMax: .80, aMin: .30, aMax: .62, violet: .18, blur: 0 },
+    { n: 0.000052, speed: 11,  rMin: .45, rMax: 1.15, aMin: .40, aMax: .85, violet: .26, blur: 0 },
+    { n: 0.000024, speed: 22,  rMin: .60, rMax: 1.60, aMin: .55, aMax: 1.00, violet: .34, blur: 1 }
+  ];
+
+  function makeStar(cfg){
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: cfg.rMin + Math.random() * (cfg.rMax - cfg.rMin),
+      a: 0,
+      base: cfg.aMin + Math.random() * (cfg.aMax - cfg.aMin),
+      tw: Math.random() * Math.PI * 2,
+      twSp: 0.3 + Math.random() * 0.9,
+      speed: cfg.speed * (0.75 + Math.random() * 0.5),
+      drift: (Math.random() - 0.5) * 4,
+      violet: Math.random() < cfg.violet,
+      life: 3 + Math.random() * 14,
+      cfg: cfg
+    };
+  }
+  function build(){
+    layers = LAYERS.map(function(cfg){
+      var count = Math.min(260, Math.max(18, Math.round(W * H * cfg.n)));
+      var arr = [];
+      for(var i = 0; i < count; i++){
+        var s = makeStar(cfg);
+        s.a = s.base;
+        arr.push(s);
+      }
+      return arr;
+    });
+  }
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    build();
+  }
+
+  function spawnShooter(){
+    var fromLeft = Math.random() < 0.5;
+    shooters.push({
+      x: fromLeft ? Math.random() * W * 0.35 : W * 0.65 + Math.random() * W * 0.35,
+      y: Math.random() * H * 0.55,
+      vx: (fromLeft ? 1 : -1) * (300 + Math.random() * 260),
+      vy: 120 + Math.random() * 140,
+      life: 1,
+      max: 0.9 + Math.random() * 0.6
+    });
+  }
+
+  function drawStar(s, t, dt){
+    s.y -= s.speed * dt;
+    s.x += s.drift * dt;
+    if(s.y < -8){ s.y = H + 8; s.x = Math.random() * W; }
+
+    s.life -= dt;
+    if(s.life <= 0){
+      if(s.base > 0.02){
+        s.base = 0;
+        s.life = 1.2 + Math.random() * 2.4;
+      } else {
+        s.x = Math.random() * W;
+        s.y = Math.random() * H;
+        s.base = s.cfg.aMin + Math.random() * (s.cfg.aMax - s.cfg.aMin);
+        s.r = s.cfg.rMin + Math.random() * (s.cfg.rMax - s.cfg.rMin);
+        s.life = 3 + Math.random() * 14;
+      }
+    }
+    s.a += (s.base - s.a) * Math.min(1, dt * 3);
+
+    var tw = 0.6 + 0.4 * Math.sin(t * s.twSp + s.tw);
+    var alpha = Math.max(0, Math.min(1, s.a * tw));
+    if(alpha < 0.015) return;
+
+    cx.fillStyle = s.violet
+      ? "rgba(196,181,253," + alpha.toFixed(3) + ")"
+      : "rgba(255,255,255," + alpha.toFixed(3) + ")";
+
+    if(s.r > 1.0){
+      cx.shadowBlur = 9;
+      cx.shadowColor = s.violet ? "rgba(167,139,250,.85)" : "rgba(210,225,255,.8)";
+    }
+    cx.beginPath();
+    cx.arc(s.x, s.y, s.r, 0, 6.2832);
+    cx.fill();
+    cx.shadowBlur = 0;
+  }
+
+  function frame(now){
+    var dt = Math.min(0.05, (now - last) / 1000) || 0;
+    last = now;
+    var t = now / 1000;
+
+    cx.fillStyle = "#04040a";
+    cx.fillRect(0, 0, W, H);
+
+    for(var li = 0; li < layers.length; li++){
+      var arr = layers[li];
+      for(var i = 0; i < arr.length; i++) drawStar(arr[i], t, dt);
+    }
+
+    if(Math.random() < 0.004 && shooters.length < 2) spawnShooter();
+    for(var k = shooters.length - 1; k >= 0; k--){
+      var sh = shooters[k];
+      sh.life -= dt;
+      sh.x += sh.vx * dt;
+      sh.y += sh.vy * dt;
+      if(sh.life <= 0){ shooters.splice(k, 1); continue; }
+      var a = Math.min(1, sh.life / sh.max);
+      var len = 0.085;
+      var gx = sh.x - sh.vx * len, gy = sh.y - sh.vy * len;
+      var grad = cx.createLinearGradient(sh.x, sh.y, gx, gy);
+      grad.addColorStop(0, "rgba(255,255,255," + (a * 0.9) + ")");
+      grad.addColorStop(1, "rgba(180,160,255,0)");
+      cx.strokeStyle = grad;
+      cx.lineWidth = 1.7;
+      cx.lineCap = "round";
+      cx.beginPath();
+      cx.moveTo(sh.x, sh.y); cx.lineTo(gx, gy);
+      cx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  if(reduceMotion){
+    cx.fillStyle = "#04040a";
+    cx.fillRect(0, 0, W, H);
+    layers.forEach(function(arr){
+      arr.forEach(function(s){
+        var alpha = s.base;
+        cx.fillStyle = s.violet ? "rgba(196,181,253," + alpha + ")" : "rgba(255,255,255," + alpha + ")";
+        cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.2832); cx.fill();
+      });
+    });
+  } else {
+    raf = requestAnimationFrame(function(t){ last = t; frame(t); });
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ if(raf){ cancelAnimationFrame(raf); raf = null; } }
+    else if(!reduceMotion && !raf){ raf = requestAnimationFrame(function(t){ last = t; frame(t); }); }
+  });
+
+  /* ================= FLYING CLAUDE LOGOS ================= */
+  (function(){
+    var layer = document.getElementById("claudes");
+    if(!layer || reduceMotion) return;
+    var NS = "http://www.w3.org/2000/svg";
+
+    function count(){ return window.innerWidth < 720 ? 8 : 14; }
+
+    function spawn(){
+      var el = document.createElementNS(NS, "svg");
+      el.setAttribute("viewBox", "0 0 24 24");
+      el.setAttribute("fill", "#D97757");
+      el.setAttribute("aria-hidden", "true");
+      var use = document.createElementNS(NS, "use");
+      use.setAttribute("href", "#claude-logo");
+      use.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#claude-logo");
+      el.appendChild(use);
+      layer.appendChild(el);
+
+      var size = 24 + Math.pow(Math.random(), 1.7) * 92;
+      var depth = Math.min(1, size / 116);
+      var opacity = 0.07 + depth * 0.16;
+      var blur = (1 - depth) * 1.8;
+      var sx = Math.random() * window.innerWidth;
+      var sy = Math.random() * window.innerHeight;
+      var dir = Math.random() < 0.5 ? 1 : -1;
+      var dur = (40 + Math.random() * 70) * 1000;
+      var dy = (Math.random() - 0.5) * 260;
+      var r0 = Math.random() * 360;
+      var r1 = r0 + dir * (70 + Math.random() * 320);
+
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+      el.style.opacity = opacity;
+      el.style.filter = "drop-shadow(0 0 22px rgba(217,119,87,.55))" + (blur > 0.35 ? " blur(" + blur.toFixed(1) + "px)" : "");
+      el.style.mixBlendMode = "screen";
+
+      var dx = dir * (window.innerWidth + 260);
+      el.animate([
+        { transform: "translate(" + (sx - dir * 130) + "px," + sy + "px) rotate(" + r0 + "deg)" },
+        { transform: "translate(" + (sx + dx * 0.5) + "px," + (sy + dy * 0.6) + "px) rotate(" + ((r0 + r1) / 2) + "deg)" },
+        { transform: "translate(" + (sx + dx) + "px," + (sy + dy) + "px) rotate(" + r1 + "deg)" }
+      ], {
+        duration: dur,
+        delay: -Math.random() * dur,
+        iterations: Infinity,
+        easing: "linear"
+      });
+    }
+
+    for(var i = 0; i < count(); i++) spawn();
+
+    var rt;
+    window.addEventListener("resize", function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){
+        layer.innerHTML = "";
+        for(var j = 0; j < count(); j++) spawn();
+      }, 450);
+    });
+  })();
+
+  /* ================= CURSOR GLOW ================= */
+  (function(){
+    var glow = document.getElementById("cursorGlow");
+    if(!glow || reduceMotion) return;
+    if(!window.matchMedia("(hover: hover)").matches) return;
+    window.addEventListener("pointermove", function(e){
+      glow.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+    }, { passive: true });
+  })();
+
+  /* ================= BUTTON SPECULAR + CARD TILT ================= */
+  (function(){
+    if(reduceMotion) return;
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if(!fine) return;
+
+    document.addEventListener("pointermove", function(e){
+      var el = e.target;
+      var btn = el.closest && el.closest(".btn, .copy");
+      if(btn){
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        btn.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      }
+      var card = el.closest && el.closest(".card");
+      if(card){
+        var cr = card.getBoundingClientRect();
+        var px = (e.clientX - cr.left) / cr.width - 0.5;
+        var py = (e.clientY - cr.top) / cr.height - 0.5;
+        card.style.setProperty("--rx", (-py * 6).toFixed(2) + "deg");
+        card.style.setProperty("--ry", (px * 8).toFixed(2) + "deg");
+        card.style.setProperty("--mx", ((px + 0.5) * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", ((py + 0.5) * 100).toFixed(1) + "%");
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerout", function(e){
+      var card = e.target.closest && e.target.closest(".card");
+      if(card && !card.contains(e.relatedTarget)){
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      }
+    }, { passive: true });
+  })();
+
+  /* ================= REVEAL ON SCROLL ================= */
+  (function(){
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+    if(reduceMotion || !("IntersectionObserver" in window)){
+      cards.forEach(function(c){ c.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var el = en.target;
+          var idx = cards.indexOf(el);
+          el.style.animationDelay = Math.min(idx, 8) * 0.06 + "s";
+          el.classList.add("in");
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    cards.forEach(function(c){ io.observe(c); });
+  })();
+
+  /* ================= SOUND BINDINGS ================= */
+  var lastHover = null;
+  window.addEventListener("pointerdown", function(e){
+    Sfx.unlock();
+    if(e.target.closest && e.target.closest("a,button")) Sfx.click();
+  }, { passive: true });
+
+  window.addEventListener("pointerover", function(e){
+    var el = e.target.closest && e.target.closest("a,button");
+    if(el && el !== lastHover){ lastHover = el; Sfx.hover(); }
+  }, { passive: true });
+  window.addEventListener("pointerout", function(e){
+    var el = e.target.closest && e.target.closest("a,button");
+    if(el && el === lastHover) lastHover = null;
+  }, { passive: true });
+
+  /* ================= COPY SOURCE ================= */
+  var copyBtn = document.getElementById("copyBtn");
+  var srcText = document.getElementById("srcText");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 1900);
+  }
+  if(copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var text = srcText.textContent.trim();
+      function done(ok){
+        if(ok){ Sfx.copy(); showToast("Скопировано ✓ добавь в Sileo"); }
+        else showToast("Не удалось скопировать");
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+      } else {
+        try{
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          done(ok);
+        } catch(err){ done(false); }
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
