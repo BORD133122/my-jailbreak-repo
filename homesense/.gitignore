@@ -1,0 +1,4 @@
+.theos/
+packages/
+*.dSYM/
+*.deb

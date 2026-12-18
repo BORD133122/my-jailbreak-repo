@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>HomeSense</string>
+			<key>footerText</key>
+			<string>Gestures for the iPhone 7 / 8 / SE home button. Changing which gestures are replaced needs a respring.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>Enabled</string>
+			<key>label</key>
+			<string>Enabled</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>HapticsEnabled</string>
+			<key>label</key>
+			<string>Haptic feedback</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>RestHapticEnabled</string>
+			<key>label</key>
+			<string>Pulse when finger rests on sensor</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Gestures</string>
+			<key>footerText</key>
+			<string>Tap-and-hold means: press the button twice, keeping the finger down after the second press. "System default" leaves iOS behaviour untouched.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>-1</integer>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>SingleTapAction</string>
+			<key>label</key>
+			<string>Single press</string>
+			<key>values</key>
+			<array>
+				<integer>-1</integer>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+			</array>
+			<key>titles</key>
+			<array>
+				<string>System default</string>
+				<string>Home</string>
+				<string>Lock</string>
+				<string>App switcher</string>
+				<string>Screenshot</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Reachability</string>
+				<string>Siri</string>
+				<string>Launch app</string>
+				<string>Nothing</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>-1</integer>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>DoubleTapAction</string>
+			<key>label</key>
+			<string>Double press</string>
+			<key>values</key>
+			<array>
+				<integer>-1</integer>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+			</array>
+			<key>titles</key>
+			<array>
+				<string>System default</string>
+				<string>Home</string>
+				<string>Lock</string>
+				<string>App switcher</string>
+				<string>Screenshot</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Reachability</string>
+				<string>Siri</string>
+				<string>Launch app</string>
+				<string>Nothing</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>-1</integer>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>LongPressAction</string>
+			<key>label</key>
+			<string>Long press</string>
+			<key>values</key>
+			<array>
+				<integer>-1</integer>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+			</array>
+			<key>titles</key>
+			<array>
+				<string>System default</string>
+				<string>Home</string>
+				<string>Lock</string>
+				<string>App switcher</string>
+				<string>Screenshot</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Reachability</string>
+				<string>Siri</string>
+				<string>Launch app</string>
+				<string>Nothing</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>3</integer>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>TapAndHoldAction</string>
+			<key>label</key>
+			<string>Tap-and-hold</string>
+			<key>values</key>
+			<array>
+				<integer>-1</integer>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+				<integer>7</integer>
+				<integer>8</integer>
+				<integer>9</integer>
+			</array>
+			<key>titles</key>
+			<array>
+				<string>Off</string>
+				<string>Home</string>
+				<string>Lock</string>
+				<string>App switcher</string>
+				<string>Screenshot</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Reachability</string>
+				<string>Siri</string>
+				<string>Launch app</string>
+				<string>Nothing</string>
+			</array>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Launch app</string>
+			<key>footerText</key>
+			<string>Bundle identifier of the app opened by the "Launch app" action, for example com.apple.Preferences.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSTextFieldSpecifier</string>
+			<key>default</key>
+			<string></string>
+			<key>defaults</key>
+			<string>com.bord133122.homesense</string>
+			<key>key</key>
+			<string>LaunchBundleID</string>
+			<key>label</key>
+			<string>Bundle ID</string>
+			<key>placeholder</key>
+			<string>com.apple.Preferences</string>
+			<key>isSegmented</key>
+			<false/>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>HomeSense</string>
+</dict>
+</plist>

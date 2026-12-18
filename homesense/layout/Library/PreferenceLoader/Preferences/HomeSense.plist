@@ -1,0 +1,7 @@
+{
+	entry = {
+		bundle = HomeSensePrefs;
+		cell = PSLinkCell;
+		label = "HomeSense";
+	};
+}

@@ -8667,3 +8667,19 @@ Filename: debs/com.bord133122.allahstor_1.0.0-12_iphoneos-arm64.deb
 Size: 1551570
 MD5sum: 0606be79ba984b07053797294d4c51a4
 SHA256: dc7016c4c7ee87f6d5fa1726b9cd942ac187d4fe9d9c68e07cce1f4affc121f8
+
+Package: com.bord133122.homesense
+Name: HomeSense
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Home button gestures for iPhone 7/8/SE. Single, double and long press remapping, tap-and-hold action and a Taptic pulse when your finger rests on the Touch ID sensor.
+Maintainer: BORD133122
+Author: BORD133122
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Depiction: https://BORD133122.github.io/my-jailbreak-repo/depiction/homesense.html
+Tag: purpose::extension, compatible::ios15
+Filename: debs/com.bord133122.homesense_0.1.0_iphoneos-arm64.deb
+Size: 10298
+MD5sum: 69505c211334d40ad3aa1490d4850618
+SHA256: 5439e88b73e6e045ef8fc486282eef8f08f97ed34a492a51523d3407647b1d29

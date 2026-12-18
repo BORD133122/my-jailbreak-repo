@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeSense — жесты кнопки Home</title>
+<style>
+:root{--bg:#08080c;--card:#141419;--line:#26262f;--txt:#f2f2f7;--dim:#9a9aa8;--accent:#8b5cf6;--accent2:#5ac8fa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;margin:0;background:radial-gradient(120% 60% at 50% 0%,#1b1230 0%,var(--bg) 60%);color:var(--txt);line-height:1.5}
+.wrap{max-width:640px;margin:auto;padding:36px 20px 60px}
+.hero{text-align:center;margin-bottom:28px}
+.icon{width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2rem;letter-spacing:-.03em;color:#fff;background:linear-gradient(145deg,#8b5cf6,#4f46e5 55%,#0ea5e9);box-shadow:0 18px 50px rgba(139,92,246,.35),0 0 0 1px rgba(255,255,255,.06);margin:0 auto 18px}
+h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0}
+.pill{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(139,92,246,.14);color:#c4b5fd;border:1px solid rgba(139,92,246,.3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.card h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:0 0 12px;font-weight:600}
+ul{margin:0;padding:0;list-style:none}
+li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.95rem}
+li:last-child{border-bottom:0}
+li .k{color:var(--dim);min-width:118px}
+li .v{flex:1}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.82rem;word-break:break-all;color:#c4b5fd}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:block;padding:10px 0 10px 40px;position:relative;border:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:rgba(139,92,246,.16);color:#c4b5fd;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.note{border-color:rgba(90,200,250,.25);background:rgba(90,200,250,.06)}
+.note h2{color:#7dd3fc}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:14px;margin-top:8px;box-shadow:0 12px 30px rgba(109,40,217,.3)}
+.back{display:block;text-align:center;color:var(--dim);text-decoration:none;font-size:.9rem;margin-top:22px}
+.foot{text-align:center;color:#5a5a66;font-size:.78rem;margin-top:30px}
+</style></head>
+<body><div class="wrap">
+<div class="hero">
+<div class="icon">HS</div>
+<h1>HomeSense</h1>
+<p class="sub">Жесты кнопки Home для iPhone 7 / 8 / SE</p>
+<span class="pill">iOS 15.x · rootless · arm64</span>
+</div>
+
+<div class="card">
+<h2>Что это</h2>
+<p style="margin:0">Твик для SpringBoard, который перехватывает распознаватели жестов аппаратной кнопки Home и позволяет переназначить нажатия. Кнопка при этом остаётся полностью рабочей: меняется только то, что ты включил сам.</p>
+</div>
+
+<div class="card">
+<h2>Возможности</h2>
+<ul>
+<li><span class="k">Одиночное</span><span class="v">Home, блокировка, скриншот, свайпер, Siri, «ничего»</span></li>
+<li><span class="k">Двойное</span><span class="v">свой экшен вместо системного</span></li>
+<li><span class="k">Долгое</span><span class="v">замена Siri на любое действие</span></li>
+<li><span class="k">Двойное + удержание</span><span class="v">по умолчанию — скриншот</span></li>
+<li><span class="k">Датчик</span><span class="v">лёгкий отклик Taptic, когда палец лежит на кнопке</span></li>
+<li><span class="k">Тактильность</span><span class="v">вибро-отклик на каждое действие</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Совместимость</h2>
+<ul>
+<li><span class="k">Устройства</span><span class="v">iPhone 7 / 7 Plus / 8 / 8 Plus / SE</span></li>
+<li><span class="k">Система</span><span class="v">iOS 15.0 – 15.8.x</span></li>
+<li><span class="k">Джейлбрейк</span><span class="v">palera1n / Taurine / Dopamine, ElleKit или Substrate</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Установка</h2>
+<ol class="steps">
+<li>Добавь репозиторий в Sileo (кнопка ниже).</li>
+<li>Открой пакет <b>HomeSense</b> и нажми «Установить».</li>
+<li>После респринга зайди в <b>Настройки → HomeSense</b>.</li>
+<li>Выбери действия для жестов. Если меняешь набор заменяемых жестов — сделай респринг.</li>
+</ol>
+<a class="btn" href="sileo://source/https://BORD133122.github.io/my-jailbreak-repo/">Добавить репозиторий в Sileo</a>
+</div>
+
+<div class="card note">
+<h2>Важно</h2>
+<p style="margin:0 0 8px">Настоящие свайпы по кнопке iOS не отдаёт: кольцо сообщает только о касании. Поэтому HomeSense работает с касанием датчика и таймингами нажатий.</p>
+<p style="margin:0">Версия 0.1.0 — бета. Замена одиночного и долгого нажатия выключена по умолчанию: включишь — проверь, что кнопка Home осталась рабочей.</p>
+</div>
+
+<div class="card">
+<h2>Пакет</h2>
+<ul>
+<li><span class="k">Bundle ID</span><span class="v mono">com.bord133122.homesense</span></li>
+<li><span class="k">Версия</span><span class="v">0.1.0</span></li>
+<li><span class="k">Исходники</span><span class="v">Theos / Objective-C / Logos</span></li>
+<li><span class="k">Зависимости</span><span class="v">mobilesubstrate, preferenceloader</span></li>
+</ul>
+</div>
+
+<a class="back" href="../">← Назад в репозиторий</a>
+<div class="foot">HomeSense · by BORD133122</div>
+</div></body></html>

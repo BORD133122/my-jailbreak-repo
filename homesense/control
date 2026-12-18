@@ -1,0 +1,9 @@
+Package: com.bord133122.homesense
+Name: HomeSense
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Home button gestures for iPhone 7/8/SE. Single, double and long press remapping, tap-and-hold action and a Taptic pulse when your finger rests on the Touch ID sensor.
+Maintainer: BORD133122
+Author: BORD133122
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
