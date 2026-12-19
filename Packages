@@ -8683,3 +8683,20 @@ Filename: debs/com.bord133122.homesense_0.1.1_iphoneos-arm64.deb
 Size: 22040
 MD5sum: 970ad7e148e937449b355090faeb1b06
 SHA256: 2c8eb22bb6247162faa45dfad3f0a84a9a7b6e6e20ac5ff17268932ddc43fde3
+
+Package: com.bord133122.planetlock
+Name: PlanetLock
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: A miniature solar system on the lock screen. The planet shows the battery level, satellites show the number of notifications, orbits rotate, stars twinkle and the whole scene reacts to the gyroscope.
+Maintainer: BORD133122
+Author: BORD133122
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
+Depiction: https://BORD133122.github.io/my-jailbreak-repo/depiction/planetlock.html
+Tag: purpose::extension, compatible::ios15
+Filename: debs/com.bord133122.planetlock_0.1.0_iphoneos-arm64.deb
+Size: 13102
+MD5sum: b67e845d24596602f591e0597acb69b7
+SHA256: f1edab485955da284db0df0874d3e7312e5eedcc13acc073e8d70c3fc638ea3e
+

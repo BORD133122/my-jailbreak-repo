@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlanetLock — планетарный локскрин</title>
+<style>
+:root{--bg:#05070d;--card:#0f1420;--line:#1d2536;--txt:#eef2f8;--dim:#8b97ab;--accent:#38bdf8;--accent2:#34d399}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;margin:0;background:radial-gradient(120% 60% at 50% 0%,#0b2033 0%,var(--bg) 60%);color:var(--txt);line-height:1.5}
+.wrap{max-width:640px;margin:auto;padding:36px 20px 60px}
+.hero{text-align:center;margin-bottom:28px}
+.icon{width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2rem;letter-spacing:-.03em;color:#fff;background:linear-gradient(145deg,#0ea5e9,#2563eb 55%,#7c3aed);box-shadow:0 18px 50px rgba(56,189,248,.35),0 0 0 1px rgba(255,255,255,.06);margin:0 auto 18px}
+h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0}
+.pill{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.card h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:0 0 12px;font-weight:600}
+ul{margin:0;padding:0;list-style:none}
+li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.95rem}
+li:last-child{border-bottom:0}
+li .k{color:var(--dim);min-width:118px}
+li .v{flex:1}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.82rem;word-break:break-all;color:#7dd3fc}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:block;padding:10px 0 10px 40px;position:relative;border:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:rgba(56,189,248,.16);color:#7dd3fc;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+pre{margin:0;overflow:auto;background:#070b14;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.78rem;line-height:1.6;color:#a5f3fc}
+.note{border-color:rgba(52,211,153,.25);background:rgba(52,211,153,.06)}
+.note h2{color:#6ee7b7}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,#0ea5e9,#6d28d9);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:14px;margin-top:8px;box-shadow:0 12px 30px rgba(14,165,233,.3)}
+.back{display:block;text-align:center;color:var(--dim);text-decoration:none;font-size:.9rem;margin-top:22px}
+.foot{text-align:center;color:#4b5566;font-size:.78rem;margin-top:30px}
+</style></head>
+<body><div class="wrap">
+<div class="hero">
+<div class="icon">PL</div>
+<h1>PlanetLock</h1>
+<p class="sub">Планетарный локскрин: миниатюрная солнечная система на экране блокировки</p>
+<span class="pill">iOS 15.x · rootless · arm64</span>
+</div>
+
+<div class="card">
+<h2>Что это</h2>
+<p style="margin:0">Твик для SpringBoard, который рисует небольшую солнечную систему поверх экрана блокировки. Сцена живёт прямо на локскрине, никуда не тапается и полностью отдаёт жесты системе. Когда экран блокировки уходит — анимация останавливается.</p>
+</div>
+
+<div class="card">
+<h2>Возможности</h2>
+<ul>
+<li><span class="k">Планета</span><span class="v">заряд батареи: кольцо вокруг планеты и проценты внутри. Зелёный → жёлтый → красный, голубой при зарядке</span></li>
+<li><span class="k">Спутники</span><span class="v">по одному спутнику на каждое уведомление (до 7), со светящимся хвостом</span></li>
+<li><span class="k">Орбиты</span><span class="v">три пунктирные орбиты с бегущими яркими дугами</span></li>
+<li><span class="k">Звёзды</span><span class="v">120 звёзд с мерцанием и параллаксом по глубине</span></li>
+<li><span class="k">Гироскоп</span><span class="v">наклон телефона сдвигает звёзды и наклоняет плоскость орбит</span></li>
+<li><span class="k">Батарея</span><span class="v">обновляется на лету, без респринга</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Совместимость</h2>
+<ul>
+<li><span class="k">Устройства</span><span class="v">iPhone 7 Plus (arm64), другие arm64-устройства iOS 15</span></li>
+<li><span class="k">Система</span><span class="v">iOS 15.0 – 15.8.x</span></li>
+<li><span class="k">Джейлбрейк</span><span class="v">palera1n rootless, ElleKit или Substrate</span></li>
+<li><span class="k">Bundle ID</span><span class="v mono">com.bord133122.planetlock</span></li>
+<li><span class="k">Версия</span><span class="v mono">0.1.0</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Установка</h2>
+<ol class="steps">
+<li>Добавь источник <b>BORD133122 Repo</b> в Sileo или Zebra.</li>
+<li>Открой пакет <b>PlanetLock</b> и нажми «Установить».</li>
+<li>После установки выполни респринг SpringBoard.</li>
+<li>Заблокируй телефон — система появится на локскрине.</li>
+</ol>
+<a class="btn" href="sileo://source/https://bord133122.github.io/my-jailbreak-repo/">Открыть в Sileo</a>
+</div>
+
+<div class="card note">
+<h2>Настройка без респринга</h2>
+<p style="margin:0 0 12px">Размер, позиция и звёзды меняются через <b>defaults</b> (или Filza):</p>
+<pre>defaults write com.bord133122.planetlock Scale -float 1.2
+defaults write com.bord133122.planetlock VerticalPosition -float 0.46
+defaults write com.bord133122.planetlock ShowStars -bool NO
+defaults write com.bord133122.planetlock Enabled -bool YES
+
+killall -HUP SpringBoard</pre>
+<p style="margin:12px 0 0;color:var(--dim);font-size:.85rem">Твик слушает <span class="mono">com.bord133122.planetlock/prefsChanged</span> и применяет изменения сразу.</p>
+</div>
+
+<div class="card">
+<h2>Как это работает</h2>
+<p style="margin:0">Сцена — один непрозрачный UIView, нарисованный Core Graphics: градиентная планета, кольцо заряда, орбиты, спутники и звёздное поле. Уведомления читаются из приватного <span class="mono">SBLockScreenNotificationListController</span> (класс ищется по имени в рантайме, с запасным подсчётом по вьюхам). Гироскоп — через CoreMotion, 30 кадров в секунду, пауза при уходе локскрина.</p>
+</div>
+
+<a class="back" href="../tweaks.html">← Все твики</a>
+<div class="foot">PlanetLock · by BORD133122</div>
+</div></body></html>
