@@ -5,19 +5,19 @@ Version: 1.0
 Codename: stable
 Architectures: iphoneos-arm64 iphoneos-arm
 Components: main
-Description: 552 packages for palera1n iOS 15.8.7 + iOS 12 section
-Date: Sat, 19 Dec 2026 01:02:16 +0000
+Description: 551 packages for palera1n iOS 15.8.7 + iOS 12 section
+Date: Sat, 19 Dec 2026 01:16:00 +0000
 
 MD5Sum:
- 08c6f71e5971cdf45456e487efbdfbce 329295 Packages
- 6c097bc3a5649e4c6828da6fb8d68842 84486 Packages.gz
- bcd97a2343cf3060d88f4de88eeb8bc4 65388 Packages.bz2
- c1fee6074435a16d9d5dc67b80250235 69268 Packages.xz
- fe92212fef04142d2cd2171e1c7a9226 71974 Packages.zst
+ 46dacf77e174eadd6583f3f008b26329 330122 Packages
+ 77dcca4dac3c5b17c69e5cf2e1d2f19b 82792 Packages.gz
+ ec7df0e652e17e32d8d0f0940d0ff28e 65596 Packages.bz2
+ cfa8e4b81665f071d91375ac9a9e00af 69464 Packages.xz
+ d14f8f8b659239e1b45759c4bfbc7c23 72174 Packages.zst
 
 SHA256:
- 0fa63dc1acf60ec5c38a90bcccd4ef63284480cbb614e0ecb5eb50e799f6dd5b 329295 Packages
- 5aa75d1b623d3e47361be8d842d9d7c1bbaeaad34e967f8bb35eed457fbe64b8 84486 Packages.gz
- 34475bea0db720dfc458afcee2838e6000b9398ce791af51029ed667889eee12 65388 Packages.bz2
- 2206509053d70d7bfad42e6aec779bd45a953276aec8c2962b948205e8a36394 69268 Packages.xz
- 7cba36cbefca502d69303aba570c977593853a62bea858bcde3195ebf6d1ea75 71974 Packages.zst
+ 2e8f0ae9195832b6ec07218ffa23d32388a329853af8776381fc04207993436d 330122 Packages
+ 109ba563e97dc49bbfc478b852bd0bc66fc8868c9ea75a73a7d52a70f54884ee 82792 Packages.gz
+ c868025fb26624b4989d90aacb8102d934ef9ccc7fa3ee81e0c250f07e4c1b96 65596 Packages.bz2
+ a30803b7db4ac7baa9e78e8a174e687a605a109428ac1ca503ea693672a6f4c8 69464 Packages.xz
+ bf67de819ceec9999a8fc9687501845e8770103dac4d3eea64055833d1787f35 72174 Packages.zst

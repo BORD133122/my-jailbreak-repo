@@ -1,0 +1,9 @@
+Package: com.bord133122.bootconsole
+Name: BootConsole
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Replaces the respring spinner with a fake Linux boot console: scrolling kernel lines, an ASCII Apple logo and a custom welcome message. Text colour, message, speed and hold time are configurable in Settings.
+Maintainer: BORD133122
+Author: BORD133122
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)

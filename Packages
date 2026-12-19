@@ -8668,6 +8668,23 @@ Size: 1551570
 MD5sum: 0606be79ba984b07053797294d4c51a4
 SHA256: dc7016c4c7ee87f6d5fa1726b9cd942ac187d4fe9d9c68e07cce1f4affc121f8
 
+Package: com.bord133122.bootconsole
+Name: BootConsole
+Icon: https://BORD133122.github.io/my-jailbreak-repo/icons/bootconsole.png
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Fake Linux boot console instead of the respring spinner: scrolling kernel lines, an ASCII Apple logo and a custom welcome message. Colour, message, speed and hold time are configurable in Settings.
+Maintainer: BORD133122
+Author: BORD133122
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Depiction: https://BORD133122.github.io/my-jailbreak-repo/depiction/bootconsole.html
+Tag: purpose::extension, compatible::ios15
+Filename: debs/com.bord133122.bootconsole_1.0.0_iphoneos-arm64.deb
+Size: 18080
+MD5sum: b0b71abe3c73e6407d79259c77468736
+SHA256: 6f6a65a0c37b9b40d59dcb5105967d737425a04aad66307d983974acd995a361
+
 Package: com.bord133122.homesense
 Name: HomeSense
 Version: 0.1.1
