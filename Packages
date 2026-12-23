@@ -8633,40 +8633,44 @@ SHA256: 7a4c0cadacc4676a7205f87b141f833a945a1422b02d56ebb331659e0cf4b8b8
 Package: com.bord133122.allahstor
 Name: AllahStor
 Icon: https://BORD133122.github.io/my-jailbreak-repo/icons/allahstor.png
-Version: 1.0.0-11
+Version: 1.0.1
 Architecture: iphoneos-arm
-Description: Minimal TrollStore-style IPA installer for jailbroken iOS 12+.
+Description: Minimal TrollStore-style IPA installer for jailbroken iOS 9+.
  Installs unsigned IPAs straight to /Applications with a small root helper,
  ad-hoc signing and uicache. No computer, no AltServer, no developer VPN.
+ Maintains a universal armv7+arm64 build for legacy 32-bit devices.
 Maintainer: BORD133122
 Author: BORD133122
 Section: Utilities
-Depends: firmware (>= 12.0), uikittools
+Depends: firmware (>= 9.0), uikittools
+Recommends: ldid
 Depiction: https://BORD133122.github.io/my-jailbreak-repo/depiction/allahstor.html
-Tag: purpose::uikit, compatible::ios12
-Filename: debs/com.bord133122.allahstor_1.0.0-11_iphoneos-arm.deb
-Size: 1551482
-MD5sum: 17c43c50515c0ba7c26dfb87b97506cb
-SHA256: 809718b2bcc12bb9c6a94d7c46e023de6ceb4683219418923bbf8337764d59b9
+Tag: purpose::uikit, compatible::ios9
+Filename: debs/com.bord133122.allahstor_1.0.1_iphoneos-arm.deb
+Size: 1618474
+MD5sum: 0d5a3731ef2c10c14eaae8f30bd92440
+SHA256: 1ef3218013542d5673abdbe6d1d7562011a5d40d9bd6a36307b8f0bc47be30b1
 
 Package: com.bord133122.allahstor
 Name: AllahStor
 Icon: https://BORD133122.github.io/my-jailbreak-repo/icons/allahstor.png
-Version: 1.0.0-12
+Version: 1.0.1
 Architecture: iphoneos-arm64
-Description: Minimal TrollStore-style IPA installer for jailbroken iOS 12+.
+Description: Minimal TrollStore-style IPA installer for jailbroken iOS 15+ (rootless).
  Installs unsigned IPAs straight to /Applications with a small root helper,
  ad-hoc signing and uicache. No computer, no AltServer, no developer VPN.
+ Installs into /var/jb for palera1n rootless jailbreaks.
 Maintainer: BORD133122
 Author: BORD133122
 Section: Utilities (Rootless)
-Depends: firmware (>= 12.0), uikittools
+Depends: firmware (>= 15.0), uikittools
+Recommends: ldid
 Depiction: https://BORD133122.github.io/my-jailbreak-repo/depiction/allahstor.html
-Tag: purpose::uikit, compatible::ios12
-Filename: debs/com.bord133122.allahstor_1.0.0-12_iphoneos-arm64.deb
-Size: 1551570
-MD5sum: 0606be79ba984b07053797294d4c51a4
-SHA256: dc7016c4c7ee87f6d5fa1726b9cd942ac187d4fe9d9c68e07cce1f4affc121f8
+Tag: purpose::uikit, compatible::ios15
+Filename: debs/com.bord133122.allahstor_1.0.1_iphoneos-arm64.deb
+Size: 1555124
+MD5sum: 0ef73b19c4fa30d0244d8b0ae7c15644
+SHA256: 207590fd42be3dd8684372ca0946e7fab579296d346da3f9f4115ab29ba6ece7
 
 Package: com.bord133122.bootconsole
 Name: BootConsole
